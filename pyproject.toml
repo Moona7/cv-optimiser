@@ -1,0 +1,24 @@
+[project]
+name = "cv_optimiser"
+version = "0.1.0"
+description = "cv_optimiser using crewAI"
+authors = [{ name = "Amarachi Njoku", email = "amonacy1@gmail.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "crewai[tools]>=0.121.1,<1.0.0",
+    "python-docx>=1.2.0",
+]
+
+[project.scripts]
+cv_optimiser = "cv_optimiser.main:run"
+run_crew = "cv_optimiser.main:run"
+train = "cv_optimiser.main:train"
+replay = "cv_optimiser.main:replay"
+test = "cv_optimiser.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

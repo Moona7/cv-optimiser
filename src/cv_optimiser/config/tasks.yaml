@@ -1,0 +1,35 @@
+CV_tailoring:
+  description: >
+    Rewrite the CV so it highlights the most relevant skills, experience, and achievements for the given {Job_description}.
+    Integrate role-specific keywords and reorder content to show immediate fit.
+  expected_output: >
+    A tailored CV draft that clearly aligns with the target role. Makes sure there is no "**" symbol in the output.
+  agent: CV_tailoring_agent
+  inputs:
+    cv_text: "{CV}"
+    job_text: "{Job_description}"
+
+ATS_Human_Optimisation:
+  description: >
+    Refine the tailored CV to make it ATS-compliant and easy for recruiters to scan.
+    Standardise structure, formatting, and keyword density.
+  expected_output: >
+    A clean, ATS-optimised CV draft with no formatting issues. Makes sure there is no "**" symbol in the output.
+  agent: ATS_Human_Optimiser_agent
+  inputs:
+    cv_text: "{CV_tailoring.output}"
+
+Proofreading:
+  description: >
+    Polish the final CV for grammar, clarity, and tone.
+    Return the fully polished CV text itself (not a summary or confirmation message).
+    Ensure it is formatted with headings, sections, and bullet points where needed.
+  expected_output: >
+    The full polished CV text, ready for saving into .docx and .txt formats.
+    Do NOT output messages like "saved" or "created".
+    Do NOT include "**" and "References available on request." in the output document
+    The sections output should include ONLY the following headings in BOLD- PERSONAL PROFILE, EDUCATION, PROJECTS, SKILLS, WORK EXPERIENCE, ACHIEVEMENTS, MEMBERSHIPS (if applicable).
+  agent: Proofreader_agent
+  inputs:
+    cv_text: "{ATS_Human_Optimisation.output}"
+
