@@ -3,13 +3,13 @@
 An AI-powered CV tailoring tool built with [CrewAI](https://github.com/joaomdmoura/crewai).  
 This project automatically rewrites, optimises, and proofreads a CV to match a given job description, then exports a polished Word document in a professional format.
 
-# Key Features
+## Key Features
 - Tailors CV content to specific job descriptions  
 - Ensures ATS-friendly formatting for recruiter systems  
 - Proofreads grammar and tone for professionalism  
 - Export output as a word file ready to submit. 
 
-# Project Structure
+## Project Structure
 .
 ├── src/cv_optimiser/ # Main CrewAI agents, tasks, crew definition
 ├── tests/ # Unit tests
@@ -20,7 +20,7 @@ This project automatically rewrites, optimises, and proofreads a CV to match a g
 ├── readme.md # Project documentation
 └── example files (.docx, .txt) # Sample CVs and job descriptions
 
-# Installation
+## Installation
 
 Clone the repository:
 git clone https://github.com/Moona7/cv-optimiser.git
@@ -33,7 +33,7 @@ source .venv/bin/activate   # macOS/Linux
 
 Install and Setup CrewAI and uv using the information provided here: https://docs.crewai.com/en/installation 
 
-# Usage
+## Usage
 
 Run the optimiser:
 
@@ -47,7 +47,7 @@ The final polished CV is saved as:
 
 Your_Name_Company_CV.docx
 
-# Workflow
+## Workflow
 This project runs tasks sequentially:
 
 - The CV Tailoring Agent rewrites the CV against the job description
@@ -59,6 +59,6 @@ This project runs tasks sequentially:
 Each step uses the output of the previous one.
 
 
-# Contributing
+## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss improvements.
 
